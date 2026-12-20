@@ -1,314 +1,382 @@
-let mouseCursor = document.querySelector('.cursor');
-let links = document.querySelectorAll('a');;
+import { initHero } from "./hero.js";
+import { initAbout } from "./about.js";
+import { initContact } from "./contact.js";
+import { initServices } from "./services.js";
 
-window.addEventListener('mousemove', cursor);
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-function cursor(e) {
-	gsap.to(mouseCursor, 0.2, {
-		x: e.clientX,
-		y: e.clientY
-	});
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+function whenGsapReady(fn) {
+  const run = () => {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    fn();
+  };
+
+  if (document.readyState === "complete") {
+    run();
+    return;
+  }
+  window.addEventListener("load", run, { once: true });
 }
 
-links.forEach(link => {
-	link.addEventListener("mouseleave", () => {
-		mouseCursor.classList.remove("link-grow");
-		gsap.to(mouseCursor, 0.2, {
-			scale: 1
-		});
-	});
+// Mobile nav
+const navToggle = document.querySelector(".nav__toggle");
+const navPanel = document.querySelector(".nav__panel");
 
-	link.addEventListener("mouseover", () => {
-		mouseCursor.classList.add("link-grow");
-		gsap.to(mouseCursor, 0.2, {
-			scale: 2
-		});
-	});
+function closeNav() {
+  if (!navToggle || !navPanel) return;
+  navToggle.setAttribute("aria-expanded", "false");
+  navPanel.classList.remove("is-open");
+}
+
+if (navToggle && navPanel) {
+  navToggle.addEventListener("click", () => {
+    const open = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", open ? "false" : "true");
+    navPanel.classList.toggle("is-open", !open);
+  });
+
+  navPanel.querySelectorAll("[data-nav]").forEach((link) => {
+    link.addEventListener("click", closeNav);
+  });
+}
+
+// Header on scroll (rAF-throttled)
+const header = document.querySelector(".site-header");
+let headerTicking = false;
+
+function updateHeader() {
+  headerTicking = false;
+  if (!header) return;
+  header.classList.toggle("is-scrolled", window.scrollY > 40);
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (headerTicking) return;
+    headerTicking = true;
+    requestAnimationFrame(updateHeader);
+  },
+  { passive: true }
+);
+updateHeader();
+
+// Scroll spy
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav__links a");
+
+const spy = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.getAttribute("id");
+      navLinks.forEach((link) => {
+        const href = link.getAttribute("href");
+        link.classList.toggle("is-active", href === `#${id}`);
+      });
+    });
+  },
+  { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+);
+
+sections.forEach((section) => spy.observe(section));
+
+// Smooth in-page navigation
+function initSmoothScroll() {
+  if (prefersReducedMotion || typeof gsap === "undefined" || typeof ScrollToPlugin === "undefined") {
+    return;
+  }
+
+  gsap.registerPlugin(ScrollToPlugin);
+  document.documentElement.style.scrollBehavior = "auto";
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+
+      const isTop = hash === "#top";
+      const target = isTop ? 0 : document.querySelector(hash);
+      if (!isTop && !target) return;
+
+      e.preventDefault();
+      gsap.to(window, {
+        duration: 1.35,
+        scrollTo: { y: isTop ? 0 : target, offsetY: isTop ? 0 : 88, autoKill: true },
+        ease: "power3.inOut",
+      });
+    });
+  });
+}
+
+// Scroll reveals
+const revealEls = document.querySelectorAll(".reveal");
+
+function initScrollReveals() {
+  if (prefersReducedMotion) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    document.documentElement.classList.add("motion-ready");
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray(".reveal").forEach((el) => {
+      if (el.closest(".hero")) return;
+
+      const delay = el.dataset.delay ? Number(el.dataset.delay) * 0.16 : 0;
+
+      gsap.fromTo(
+        el,
+        { y: 44, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.35,
+          delay,
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    });
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -12% 0px" }
+  );
+
+  revealEls.forEach((el) => revealObserver.observe(el));
+}
+
+// Stat counters
+function animateCount(el) {
+  const target = Number(el.dataset.count);
+  if (Number.isNaN(target)) return;
+  const duration = prefersReducedMotion ? 0 : 2200;
+  const start = performance.now();
+
+  function easeOutExpo(t) {
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function tick(now) {
+    const t = duration === 0 ? 1 : Math.min((now - start) / duration, 1);
+    el.textContent = String(Math.round(easeOutExpo(t) * target));
+    if (t < 1) requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+}
+
+const statsSection = document.querySelector(".hero__stats");
+if (statsSection) {
+  const statObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll("[data-count]").forEach(animateCount);
+        statObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.5 }
+  );
+  statObserver.observe(statsSection);
+}
+
+// Service card spotlight (smoothed)
+document.querySelectorAll(".service-card").forEach((card) => {
+  if (prefersReducedMotion) return;
+
+  let mxTo;
+  let myTo;
+
+  whenGsapReady(() => {
+    mxTo = gsap.quickTo(card, "--mx", { duration: 0.85, ease: "power3.out" });
+    myTo = gsap.quickTo(card, "--my", { duration: 0.85, ease: "power3.out" });
+  });
+
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    if (mxTo && myTo) {
+      mxTo(`${x}%`);
+      myTo(`${y}%`);
+    } else {
+      card.style.setProperty("--mx", `${x}%`);
+      card.style.setProperty("--my", `${y}%`);
+    }
+  });
 });
-// Three JS Template
-//----------------------------------------------------------------- BASIC parameters
-var renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
 
-if (window.innerWidth > 800) {
-	renderer.shadowMap.enabled = true;
-	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-	renderer.shadowMap.needsUpdate = true;
-	// renderer.toneMapping = THREE.ReinhardToneMapping;
-	//console.log(window.innerWidth);
-};
-//---
+// Background parallax orbs (smoothed)
+const orbs = document.querySelectorAll(".orb");
 
-document.body.appendChild(renderer.domElement);
+whenGsapReady(() => {
+  if (prefersReducedMotion || !orbs.length) return;
 
-window.addEventListener('resize', onWindowResize, false);
-function onWindowResize() {
-	camera.aspect = window.innerWidth / window.innerHeight;
-	camera.updateProjectionMatrix();
-	renderer.setSize(window.innerWidth, window.innerHeight);
-};
+  const drivers = Array.from(orbs).map((orb, i) => {
+    gsap.set(orb, { x: 0, y: 0, force3D: true });
+    const strength = (i + 1) * 14;
+    return {
+      strength,
+      toX: gsap.quickTo(orb, "x", { duration: 1.6, ease: "power3.out" }),
+      toY: gsap.quickTo(orb, "y", { duration: 1.6, ease: "power3.out" }),
+    };
+  });
 
-var camera = new THREE.PerspectiveCamera(20, window.innerWidth / window.innerHeight, 1, 500);
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      drivers.forEach(({ strength, toX, toY }) => {
+        toX(x * strength);
+        toY(y * strength);
+      });
+    },
+    { passive: true }
+  );
+});
 
-camera.position.set(0, 2, 14);
+// Custom cursor + GSAP
+const cursor = document.querySelector(".cursor");
 
-var scene = new THREE.Scene();
-var city = new THREE.Object3D();
-var smoke = new THREE.Object3D();
-var town = new THREE.Object3D();
+whenGsapReady(() => {
+  if (!isFinePointer || !cursor || typeof gsap === "undefined") {
+    cursor?.remove();
+    return;
+  }
 
-var createCarPos = true;
-var uSpeed = 0.001;
+  document.body.classList.add("has-custom-cursor");
+  cursor.classList.add("is-visible");
 
-//----------------------------------------------------------------- FOG background
+  gsap.set(cursor, { xPercent: -50, yPercent: -50, scale: 1 });
 
-var setcolor = 0x20f058;
-// var setcolor = 0xF02050;
-//var setcolor = 0xF2F111;
-// var setcolor = 0xFF6347;
+  const moveX = gsap.quickTo(cursor, "x", { duration: 0.75, ease: "power3.out" });
+  const moveY = gsap.quickTo(cursor, "y", { duration: 0.75, ease: "power3.out" });
 
-scene.background = new THREE.Color(setcolor);
-scene.fog = new THREE.Fog(setcolor, 10, 16);
-//scene.fog = new THREE.FogExp2(setcolor, 0.05);
-//----------------------------------------------------------------- RANDOM Function
-function mathRandom(num = 8) {
-	var numValue = - Math.random() * num + Math.random() * num;
-	return numValue;
-};
-//----------------------------------------------------------------- CHANGE bluilding colors
-var setTintNum = true;
-function setTintColor() {
-	if (setTintNum) {
-		setTintNum = false;
-		var setColor = 0x000000;
-	} else {
-		setTintNum = true;
-		var setColor = 0x000000;
-	};
-	//setColor = 0x222222;
-	return setColor;
-};
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      moveX(e.clientX);
+      moveY(e.clientY);
+    },
+    { passive: true }
+  );
 
-//----------------------------------------------------------------- CREATE City
+  const hoverTargets = document.querySelectorAll(
+    "a, button, .service-card, .work__card, .hero__preview, .hero__chip, .about__node, .about__stage, .contact__chip, .contact__submit"
+  );
+  hoverTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      gsap.to(cursor, {
+        scale: 1.45,
+        duration: 0.55,
+        ease: "power3.out",
+      });
+      cursor.classList.add("is-hover");
+    });
+    el.addEventListener("mouseleave", () => {
+      gsap.to(cursor, {
+        scale: 1,
+        duration: 0.65,
+        ease: "power3.out",
+      });
+      cursor.classList.remove("is-hover");
+    });
+  });
+});
 
-function init() {
-	var segments = 2;
-	for (var i = 1; i < 100; i++) {
-		var geometry = new THREE.CubeGeometry(1, 0, 0, segments, segments, segments);
-		var material = new THREE.MeshStandardMaterial({
-			color: setTintColor(),
-			wireframe: false,
-			//opacity:0.9,
-			//transparent:true,
-			//roughness: 0.3,
-			//metalness: 1,
-			shading: THREE.SmoothShading,
-			//shading:THREE.FlatShading,
-			side: THREE.DoubleSide
-		});
-		var wmaterial = new THREE.MeshLambertMaterial({
-			color: 0xFFFFFF,
-			wireframe: true,
-			transparent: true,
-			opacity: 0.03,
-			side: THREE.DoubleSide/*,
-      shading:THREE.FlatShading*/});
+// Hero entrance
+function runHeroIntro() {
+  if (prefersReducedMotion || typeof gsap === "undefined") return;
 
-		var cube = new THREE.Mesh(geometry, material);
-		var wire = new THREE.Mesh(geometry, wmaterial);
-		var floor = new THREE.Mesh(geometry, material);
-		var wfloor = new THREE.Mesh(geometry, wmaterial);
+  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-		cube.add(wfloor);
-		cube.castShadow = true;
-		cube.receiveShadow = true;
-		cube.rotationValue = 0.1 + Math.abs(mathRandom(8));
+  tl.from(".hero__title-text", {
+    y: 40,
+    opacity: 0,
+    duration: 1.15,
+  })
+    .from(
+      ".hero-rotator__word.is-active",
+      { yPercent: 120, opacity: 0, duration: 0.9 },
+      0.22
+    )
+    .from(
+      ".hero__eyebrow",
+      { y: 20, opacity: 0, duration: 1 },
+      0.12
+    )
+    .from(
+      ".hero__lede",
+      { y: 28, opacity: 0, duration: 1.1 },
+      0.28
+    )
+    .from(
+      ".hero__actions > *",
+      { y: 24, opacity: 0, duration: 1, stagger: 0.1 },
+      0.42
+    )
+    .from(
+      ".hero__hint",
+      { opacity: 0, duration: 0.8 },
+      0.55
+    )
+    .from(
+      ".hero__preview",
+      { y: 40, opacity: 0, duration: 1.15 },
+      0.35
+    )
+    .from(
+      ".hero__chip",
+      { scale: 0.85, opacity: 0, duration: 0.7, stagger: 0.07 },
+      0.5
+    );
 
-		//floor.scale.x = floor.scale.z = 1+mathRandom(0.33);
-		floor.scale.y = 0.05;//+mathRandom(0.5);
-		cube.scale.y = 0.1 + Math.abs(mathRandom(8));
-		//TweenMax.to(cube.scale, 1, {y:cube.rotationValue, repeat:-1, yoyo:true, delay:i*0.005, ease:Power1.easeInOut});
-		/*cube.setScale = 0.1+Math.abs(mathRandom());
-	  
-		TweenMax.to(cube.scale, 4, {y:cube.setScale, ease:Elastic.easeInOut, delay:0.2*i, yoyo:true, repeat:-1});
-		TweenMax.to(cube.position, 4, {y:cube.setScale / 2, ease:Elastic.easeInOut, delay:0.2*i, yoyo:true, repeat:-1});*/
-
-		var cubeWidth = 0.9;
-		cube.scale.x = cube.scale.z = cubeWidth + mathRandom(1 - cubeWidth);
-		//cube.position.y = cube.scale.y / 2;
-		cube.position.x = Math.round(mathRandom());
-		cube.position.z = Math.round(mathRandom());
-
-		floor.position.set(cube.position.x, 0/*floor.scale.y / 2*/, cube.position.z)
-
-		town.add(floor);
-		town.add(cube);
-	};
-	//----------------------------------------------------------------- Particular
-
-	var gmaterial = new THREE.MeshToonMaterial({ color: 0xFFFF00, side: THREE.DoubleSide });
-	var gparticular = new THREE.CircleGeometry(0.01, 3);
-	var aparticular = 5;
-
-	for (var h = 1; h < 300; h++) {
-		var particular = new THREE.Mesh(gparticular, gmaterial);
-		particular.position.set(mathRandom(aparticular), mathRandom(aparticular), mathRandom(aparticular));
-		particular.rotation.set(mathRandom(), mathRandom(), mathRandom());
-		smoke.add(particular);
-	};
-
-	var pmaterial = new THREE.MeshPhongMaterial({
-		color: 0x000000,
-		side: THREE.DoubleSide,
-		roughness: 10,
-		metalness: 0.6,
-		opacity: 0.9,
-		transparent: true
-	});
-	var pgeometry = new THREE.PlaneGeometry(60, 60);
-	var pelement = new THREE.Mesh(pgeometry, pmaterial);
-	pelement.rotation.x = -90 * Math.PI / 180;
-	pelement.position.y = -0.001;
-	pelement.receiveShadow = true;
-	//pelement.material.emissive.setHex(0xFFFFFF + Math.random() * 100000);
-
-	city.add(pelement);
-};
-
-//----------------------------------------------------------------- MOUSE function
-var raycaster = new THREE.Raycaster();
-var mouse = new THREE.Vector2(), INTERSECTED;
-var intersected;
-
-function onMouseMove(event) {
-	event.preventDefault();
-	mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-	mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-};
-function onDocumentTouchStart(event) {
-	if (event.touches.length == 1) {
-		event.preventDefault();
-		mouse.x = event.touches[0].pageX - window.innerWidth / 2;
-		mouse.y = event.touches[0].pageY - window.innerHeight / 2;
-	};
-};
-function onDocumentTouchMove(event) {
-	if (event.touches.length == 1) {
-		event.preventDefault();
-		mouse.x = event.touches[0].pageX - window.innerWidth / 2;
-		mouse.y = event.touches[0].pageY - window.innerHeight / 2;
-	}
-}
-window.addEventListener('mousemove', onMouseMove, false);
-window.addEventListener('touchstart', onDocumentTouchStart, false);
-window.addEventListener('touchmove', onDocumentTouchMove, false);
-
-//----------------------------------------------------------------- Lights
-var ambientLight = new THREE.AmbientLight(0xFFFFFF, 4);
-var lightFront = new THREE.SpotLight(0xFFFFFF, 20, 10);
-var lightBack = new THREE.PointLight(0xFFFFFF, 0.5);
-
-var spotLightHelper = new THREE.SpotLightHelper(lightFront);
-//scene.add( spotLightHelper );
-
-lightFront.rotation.x = 45 * Math.PI / 180;
-lightFront.rotation.z = -45 * Math.PI / 180;
-lightFront.position.set(5, 5, 5);
-lightFront.castShadow = true;
-lightFront.shadow.mapSize.width = 6000;
-lightFront.shadow.mapSize.height = lightFront.shadow.mapSize.width;
-lightFront.penumbra = 0.1;
-lightBack.position.set(0, 6, 0);
-
-smoke.position.y = 2;
-
-scene.add(ambientLight);
-city.add(lightFront);
-scene.add(lightBack);
-scene.add(city);
-city.add(smoke);
-city.add(town);
-
-//----------------------------------------------------------------- GRID Helper
-var gridHelper = new THREE.GridHelper(60, 120, 0xFF0000, 0x000000);
-city.add(gridHelper);
-
-//----------------------------------------------------------------- CAR world
-var generateCar = function () {
-
-}
-//----------------------------------------------------------------- LINES world
-
-var createCars = function (cScale = 2, cPos = 20, cColor = 0xFFFF00) {
-	var cMat = new THREE.MeshToonMaterial({ color: cColor, side: THREE.DoubleSide });
-	var cGeo = new THREE.CubeGeometry(1, cScale / 40, cScale / 40);
-	var cElem = new THREE.Mesh(cGeo, cMat);
-	var cAmp = 3;
-
-	if (createCarPos) {
-		createCarPos = false;
-		cElem.position.x = -cPos;
-		cElem.position.z = (mathRandom(cAmp));
-
-		TweenMax.to(cElem.position, 3, { x: cPos, repeat: -1, yoyo: true, delay: mathRandom(3) });
-	} else {
-		createCarPos = true;
-		cElem.position.x = (mathRandom(cAmp));
-		cElem.position.z = -cPos;
-		cElem.rotation.y = 90 * Math.PI / 180;
-
-		TweenMax.to(cElem.position, 5, { z: cPos, repeat: -1, yoyo: true, delay: mathRandom(3), ease: Power1.easeInOut });
-	};
-	cElem.receiveShadow = true;
-	cElem.castShadow = true;
-	cElem.position.y = Math.abs(mathRandom(5));
-	city.add(cElem);
-};
-
-var generateLines = function () {
-	for (var i = 0; i < 60; i++) {
-		createCars(0.1, 20);
-	};
-};
-
-//----------------------------------------------------------------- CAMERA position
-
-var cameraSet = function () {
-	createCars(0.1, 20, 0xFFFFFF);
-	//TweenMax.to(camera.position, 1, {y:1+Math.random()*4, ease:Expo.easeInOut})
-};
-
-//----------------------------------------------------------------- ANIMATE
-
-var animate = function () {
-	var time = Date.now() * 0.00005;
-	requestAnimationFrame(animate);
-
-	city.rotation.y -= ((mouse.x * 8) - camera.rotation.y) * uSpeed;
-	city.rotation.x -= (-(mouse.y * 2) - camera.rotation.x) * uSpeed;
-	if (city.rotation.x < -0.05) city.rotation.x = -0.05;
-	else if (city.rotation.x > 1) city.rotation.x = 1;
-	var cityRotation = Math.sin(Date.now() / 5000) * 13;
-	//city.rotation.x = cityRotation * Math.PI / 180;
-
-	//console.log(city.rotation.x);
-	//camera.position.y -= (-(mouse.y * 20) - camera.rotation.y) * uSpeed;;
-
-	for (let i = 0, l = town.children.length; i < l; i++) {
-		var object = town.children[i];
-		//object.scale.y = Math.sin(time*50) * object.rotationValue;
-		//object.rotation.y = (Math.sin((time/object.rotationValue) * Math.PI / 180) * 180);
-		//object.rotation.z = (Math.cos((time/object.rotationValue) * Math.PI / 180) * 180);
-	}
-
-	smoke.rotation.y += 0.01;
-	smoke.rotation.x += 0.01;
-
-	camera.lookAt(city.position);
-	renderer.render(scene, camera);
+  gsap.fromTo(
+    ".hero__stats",
+    { y: 32, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1.15,
+      ease: "expo.out",
+      delay: 0.75,
+    }
+  );
 }
 
-//----------------------------------------------------------------- START functions
-generateLines();
-init();
-animate();
+whenGsapReady(() => {
+  initSmoothScroll();
+  initScrollReveals();
+  runHeroIntro();
+});
+
+initHero();
+initAbout();
+initContact();
+initServices();

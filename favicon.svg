@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#030712"/>
+  <g transform="translate(10.25 16)">
+    <!-- Innovatio logomark “I” proportions -->
+    <path fill="#3ECD26" d="M-2.85-10h-3.15v20h3.15V-10z"/>
+    <!-- Studio / block accent -->
+    <rect x="4.5" y="4" width="7.5" height="2.75" rx="0.75" fill="#FFFFFF" fill-opacity="0.95"/>
+    <rect x="3" y="-2" width="5.25" height="2.5" rx="0.65" fill="#3ECD26" fill-opacity="0.35"/>
+  </g>
+</svg>

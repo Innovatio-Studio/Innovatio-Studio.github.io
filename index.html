@@ -1,48 +1,651 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-turnstile-site-key="0x4AAAAAAG5S4-41UVq9EhBJ">
 
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Innovatio Studio .::. Building your business one block at a time.</title>
+	<title>Innovatio Studio — Creative design & development · Maldives</title>
 
-	<!-- Description Meta Tag -->
 	<meta name="description"
-		content="Innovatio Studio is a design & development agency specializing in 3D design & website, app, IT solutions, and graphic development with multisector experience and capabilities.">
+		content="Innovatio Studio is a creative studio in the Maldives. Brand design, motion, animation, websites, and apps — crafted where the ocean meets imagination.">
 
-	<!-- Robots Meta Tag -->
 	<meta name="robots" content="index, follow">
 
-	<!-- Open Graph Tags for Social Sharing -->
-	<meta property="og:title" content="Innovatio Studio - Building your business one block at a time.">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="32x32">
+	<link rel="icon" href="apple-touch-icon.svg" type="image/svg+xml" sizes="180x180">
+	<link rel="apple-touch-icon" href="apple-touch-icon.svg">
+	<meta name="theme-color" content="#030712">
+
+	<meta property="og:title" content="Innovatio Studio — Creative studio in the Maldives">
 	<meta property="og:description"
-		content="Innovatio Studio is a design & development agency specializing in 3D design & website, app, IT solutions, and graphic development with multisector experience and capabilities.">
+		content="Design, animation, web and app development from the heart of the Maldives.">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://innovatio.studio">
 
-	<!-- Twitter Tags for Social Sharing -->
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Innovatio Studio -  Building your business one block at a time.">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Innovatio Studio — Creative studio in the Maldives">
 	<meta name="twitter:description"
-		content="Innovatio Studio is a design & development agency specializing in 3D design & website, app, IT solutions, and graphic development with multisector experience and capabilities.">
+		content="Design, animation, web and app development from the heart of the Maldives.">
 
-	<link rel="preconnect" href="https://fonts.gstatic.com" />
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
-	<script type="module" src="/js/site.js"></script>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+		rel="stylesheet">
 	<link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-	<section id="canvas-wrap">
-		<h5>Innovatio Studio</h5>
-		<p>Building your business one block at a time.</p>
-	</section>
+	<div class="cursor" aria-hidden="true"></div>
+	<div class="grain" aria-hidden="true"></div>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/gsap.min.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/89/three.min.js"></script>
-	<script src="https://github.com/mrdoob/three.js/blob/master/src/constants.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
+	<div class="bg-orbs" aria-hidden="true">
+		<div class="orb orb--1"></div>
+		<div class="orb orb--2"></div>
+		<div class="orb orb--3"></div>
+	</div>
+
+	<header class="site-header" id="top">
+		<nav class="nav" aria-label="Primary">
+			<a class="nav__brand" href="#top">
+				<img src="images/logo.svg" alt="Innovatio Studio" width="160" height="58">
+			</a>
+			<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+				<span class="nav__toggle-bar"></span>
+				<span class="nav__toggle-bar"></span>
+			</button>
+			<div class="nav__panel" id="nav-menu">
+				<ul class="nav__links">
+					<li><a href="#services" data-nav>Services</a></li>
+					<li><a href="#work" data-nav>Work</a></li>
+					<li><a href="#about" data-nav>About</a></li>
+					<li><a href="#contact" data-nav>Contact</a></li>
+				</ul>
+				<a class="nav__cta btn btn--primary" href="#contact" data-nav>Start a project</a>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero__layout">
+				<div class="hero__content">
+					<p class="hero__eyebrow">
+						<span class="hero__pin" aria-hidden="true"></span>
+						Malé, Maldives
+					</p>
+					<h1 class="hero__title" id="hero-title">
+						<span class="hero__title-text">
+							<span class="hero__title-part">We shape</span>
+							<span class="hero__title-part hero__title-part--accent">
+								<span class="hero-rotator" aria-live="polite">
+									<span class="hero-rotator__word is-active">bold ideas</span>
+									<span class="hero-rotator__word" aria-hidden="true">living brands</span>
+									<span class="hero-rotator__word" aria-hidden="true">fluid motion</span>
+									<span class="hero-rotator__word" aria-hidden="true">sharp products</span>
+								</span>
+							</span>
+							<span class="hero__title-part">into digital craft.</span>
+						</span>
+					</h1>
+					<p class="hero__lede">
+						Innovatio Studio is a creative partner for brands that want standout design,
+						motion that moves people, and web &amp; mobile products built to last.
+					</p>
+					<div class="hero__actions">
+						<a class="btn btn--primary btn--magnetic" href="#contact" data-magnetic>Work with us</a>
+						<a class="btn btn--ghost btn--magnetic" href="#services" data-magnetic>Explore services</a>
+					</div>
+					<p class="hero__hint">
+						<span class="hero__hint-dot" aria-hidden="true"></span>
+						Move your cursor over the studio board →
+					</p>
+				</div>
+
+				<div class="hero__stage" id="hero-stage">
+					<canvas class="hero__mesh" id="hero-mesh" aria-hidden="true"></canvas>
+
+					<div class="hero__preview-wrap">
+					<div class="hero__preview" id="hero-preview" tabindex="0" role="img"
+						aria-label="Interactive preview of design and development work">
+						<div class="hero__preview-chrome">
+							<span></span><span></span><span></span>
+							<p>innovatio.studio — concept</p>
+						</div>
+						<div class="hero__preview-body">
+							<div class="hero__preview-hero-block">
+								<span class="hero__preview-tag">Live preview</span>
+								<strong>Maldives brand system</strong>
+								<div class="hero__preview-bars" aria-hidden="true">
+									<i style="--w: 92%"></i>
+									<i style="--w: 68%"></i>
+									<i style="--w: 80%"></i>
+								</div>
+							</div>
+							<div class="hero__preview-grid" aria-hidden="true">
+								<div></div>
+								<div></div>
+								<div></div>
+								<div></div>
+							</div>
+						</div>
+						<div class="hero__preview-glow" aria-hidden="true"></div>
+					</div>
+					</div>
+
+					<ul class="hero__chips" aria-label="Core services">
+						<li><a class="hero__chip" href="#services" data-chip>Brand</a></li>
+						<li><a class="hero__chip" href="#services" data-chip>Motion</a></li>
+						<li><a class="hero__chip" href="#services" data-chip>Web</a></li>
+						<li><a class="hero__chip" href="#services" data-chip>Apps</a></li>
+						<li><a class="hero__chip" href="#services" data-chip>3D</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="hero__stats">
+				<div class="stat">
+					<span class="stat__value" data-count="360">0</span><span class="stat__suffix">°</span>
+					<span class="stat__label">Design thinking</span>
+				</div>
+				<div class="stat">
+					<span class="stat__value" data-count="24">0</span><span class="stat__suffix">/7</span>
+					<span class="stat__label">Island hustle</span>
+				</div>
+				<div class="stat">
+					<span class="stat__value" data-count="100">0</span><span class="stat__suffix">%</span>
+					<span class="stat__label">Client-focused</span>
+				</div>
+			</div>
+
+			<div class="scroll-hint" aria-hidden="true">
+				<span>Scroll</span>
+				<div class="scroll-hint__line"></div>
+			</div>
+		</section>
+
+		<section class="marquee" aria-label="Capabilities">
+			<div class="marquee__track">
+				<span>Brand identity</span><span class="marquee__dot">◆</span>
+				<span>UI / UX</span><span class="marquee__dot">◆</span>
+				<span>Motion design</span><span class="marquee__dot">◆</span>
+				<span>3D &amp; illustration</span><span class="marquee__dot">◆</span>
+				<span>Web development</span><span class="marquee__dot">◆</span>
+				<span>App development</span><span class="marquee__dot">◆</span>
+				<span>Brand identity</span><span class="marquee__dot">◆</span>
+				<span>UI / UX</span><span class="marquee__dot">◆</span>
+				<span>Motion design</span><span class="marquee__dot">◆</span>
+				<span>3D &amp; illustration</span><span class="marquee__dot">◆</span>
+				<span>Web development</span><span class="marquee__dot">◆</span>
+				<span>App development</span><span class="marquee__dot">◆</span>
+			</div>
+		</section>
+
+		<section class="section services" id="services" aria-labelledby="services-title">
+			<div class="section__head reveal">
+				<p class="section__eyebrow">What we do</p>
+				<h2 class="section__title" id="services-title">Design-to-code, end to end</h2>
+				<p class="section__desc">
+					From first sketch to shipped product — one studio, every creative discipline you need.
+				</p>
+			</div>
+
+			<p class="services__hint reveal">Click a card to highlight — move your cursor for a live preview.</p>
+
+			<div class="services__grid">
+				<article class="service-card reveal" data-service="brand" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--brand" viewBox="0 0 48 48" fill="none">
+								<rect class="si-brand si-brand--3" x="14" y="8" width="20" height="14" rx="2.5" stroke="currentColor"
+									stroke-width="1.75" />
+								<rect class="si-brand si-brand--2" x="10" y="16" width="20" height="14" rx="2.5" stroke="currentColor"
+									stroke-width="1.75" />
+								<rect class="si-brand si-brand--1" x="6" y="24" width="20" height="14" rx="2.5" stroke="currentColor"
+									stroke-width="1.75" />
+							</svg>
+						</div>
+						<span class="service-card__index">01</span>
+					</div>
+					<h3>Brand &amp; graphic design</h3>
+					<p>Logos, visual systems, packaging, and campaigns that feel unmistakably you.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+				<article class="service-card reveal" data-service="motion" data-delay="1" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--motion" viewBox="0 0 48 48" fill="none">
+								<circle class="si-motion-orbit" cx="24" cy="24" r="14" stroke="currentColor" stroke-width="1.75"
+									stroke-dasharray="4 6" />
+								<path class="si-motion-play" d="M20 17L32 24L20 31V17Z" stroke="currentColor" stroke-width="1.75"
+									stroke-linejoin="round" />
+							</svg>
+						</div>
+						<span class="service-card__index">02</span>
+					</div>
+					<h3>Motion &amp; animation</h3>
+					<p>Explainers, social content, and micro-interactions that add life to every frame.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+				<article class="service-card reveal" data-service="web" data-delay="2" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--web" viewBox="0 0 48 48" fill="none">
+								<rect x="10" y="12" width="28" height="24" rx="3" stroke="currentColor" stroke-width="1.75" />
+								<path d="M10 18H38" stroke="currentColor" stroke-width="1.75" />
+								<circle cx="14" cy="15" r="1" fill="currentColor" />
+								<circle cx="18" cy="15" r="1" fill="currentColor" />
+								<path class="si-web-code" d="M16 26L20 30L16 34" stroke="currentColor" stroke-width="1.75"
+									stroke-linecap="round" stroke-linejoin="round" />
+								<path class="si-web-code" d="M24 34H30" stroke="currentColor" stroke-width="1.75"
+									stroke-linecap="round" />
+							</svg>
+						</div>
+						<span class="service-card__index">03</span>
+					</div>
+					<h3>Web development</h3>
+					<p>Fast, accessible sites and web apps — marketing pages to full platforms.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+				<article class="service-card reveal" data-service="app" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--app" viewBox="0 0 48 48" fill="none">
+								<rect x="16" y="8" width="16" height="32" rx="4" stroke="currentColor" stroke-width="1.75" />
+								<rect class="si-app-screen" x="18" y="13" width="12" height="20" rx="1.5" stroke="currentColor"
+									stroke-width="1.5" opacity="0.7" />
+								<line class="si-app-home" x1="24" y1="36" x2="24" y2="36.01" stroke="currentColor" stroke-width="2.5"
+									stroke-linecap="round" />
+							</svg>
+						</div>
+						<span class="service-card__index">04</span>
+					</div>
+					<h3>App development</h3>
+					<p>iOS, Android, and cross-platform experiences users love to open every day.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+				<article class="service-card reveal" data-service="ux" data-delay="1" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--ux" viewBox="0 0 48 48" fill="none">
+								<rect x="12" y="12" width="24" height="24" rx="2" stroke="currentColor" stroke-width="1.75"
+									stroke-dasharray="3 4" />
+								<path class="si-ux-c1" d="M12 12H18V18H12Z" stroke="currentColor" stroke-width="1.75" />
+								<path class="si-ux-c2" d="M30 12H36V18H30Z" stroke="currentColor" stroke-width="1.75" />
+								<path class="si-ux-c3" d="M12 30H18V36H12Z" stroke="currentColor" stroke-width="1.75" />
+								<path class="si-ux-c4" d="M30 30H36V36H30Z" stroke="currentColor" stroke-width="1.75" />
+								<circle class="si-ux-dot" cx="24" cy="24" r="2.5" fill="currentColor" />
+							</svg>
+						</div>
+						<span class="service-card__index">05</span>
+					</div>
+					<h3>UI / UX design</h3>
+					<p>Research-led flows, prototypes, and interfaces that convert and delight.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+				<article class="service-card reveal" data-service="3d" data-delay="2" tabindex="0">
+					<div class="service-card__head">
+						<div class="service-card__icon" aria-hidden="true">
+							<svg class="service-icon service-icon--3d" viewBox="0 0 48 48" fill="none">
+								<path class="si-cube si-cube--top" d="M24 10L38 18V30L24 38L10 30V18L24 10Z" stroke="currentColor"
+									stroke-width="1.75" stroke-linejoin="round" />
+								<path class="si-cube si-cube--left" d="M10 18V30L24 38V26L10 18Z" stroke="currentColor" stroke-width="1.75"
+									stroke-linejoin="round" opacity="0.55" />
+								<path class="si-cube si-cube--right" d="M38 18V30L24 38V26L38 18Z" stroke="currentColor" stroke-width="1.75"
+									stroke-linejoin="round" opacity="0.35" />
+							</svg>
+						</div>
+						<span class="service-card__index">06</span>
+					</div>
+					<h3>3D &amp; visual design</h3>
+					<p>Product renders, environments, and assets for web, motion, and AR-ready worlds.</p>
+					<span class="service-card__cta" aria-hidden="true">Focus mode</span>
+					<span class="service-card__shine" aria-hidden="true"></span>
+				</article>
+			</div>
+		</section>
+
+		<section class="section work" id="work" aria-labelledby="work-title">
+			<div class="section__head reveal">
+				<p class="section__eyebrow">Portfolio</p>
+				<h2 class="section__title" id="work-title">Selected work</h2>
+				<p class="section__desc">
+					Branding, UI, and product design for hospitality, finance, public services, and tech —
+					curated from our Dribbble shots and professional work.
+				</p>
+			</div>
+
+			<div class="work__showcase">
+				<a class="work__card reveal" href="https://dribbble.com/shots/22087632-Oasi-The-Imaginary-Luxury-Spa-Retreat" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/oasi.png" alt="Oasi: The Imaginary Luxury Spa Retreat — web design shot" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">Hospitality · Web</span>
+						<h3>Oasi luxury spa retreat</h3>
+						<p>Imaginary resort web concept — immersive visual storytelling for high-end wellness.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+				<a class="work__card reveal" data-delay="1" href="https://dribbble.com/shots/19617654-Honeymoon-Maldives-Logo-Logo-Mark" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/honeymoon-maldives.png" alt="Honeymoon Maldives logo and logo mark" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">Branding</span>
+						<h3>Honeymoon Maldives</h3>
+						<p>Logo and mark for a Maldives tourism brand — warm, memorable, and travel-ready.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+				<a class="work__card reveal" data-delay="2" href="https://dribbble.com/shots/19598979-Message-Owl-Next-Generation-Messaging" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/message-owl.png" alt="Message Owl — next generation messaging UI" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">Product · UI</span>
+						<h3>Message Owl</h3>
+						<p>Next-generation messaging product UI — clear hierarchy for a complex comms platform.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+				<a class="work__card reveal" href="https://dribbble.com/shots/3187837-Maldives-Post-Limited-Mobile-App-Mock-Up-2" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/maldives-post.jpg" alt="Maldives Post Limited mobile app mock-up" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">App · Public sector</span>
+						<h3>Maldives Post mobile app</h3>
+						<p>Mobile mock-ups for essential national services — practical flows for everyday users.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+				<a class="work__card reveal" data-delay="1" href="https://dribbble.com/shots/2275265-Bank-of-Maldives-Gateway-Mock-Up" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/bml-gateway.jpg" alt="Bank of Maldives payment gateway mock-up" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">Fintech · UI</span>
+						<h3>Bank of Maldives gateway</h3>
+						<p>Payment gateway interface — trust-focused layout for high-stakes financial journeys.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+				<a class="work__card reveal" data-delay="2" href="https://dribbble.com/shots/19623640-Capricer-Website" target="_blank" rel="noopener noreferrer">
+					<div class="work__media">
+						<img src="images/work/capricer.png" alt="Capricer corporate website design" width="800" height="600" loading="lazy" decoding="async">
+					</div>
+					<div class="work__body">
+						<span class="work__tag">Web design</span>
+						<h3>Capricer website</h3>
+						<p>Marketing site visual design — structured storytelling for a modern business brand.</p>
+						<span class="work__external" aria-hidden="true">View shot →</span>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<section class="section about" id="about" aria-labelledby="about-title">
+			<div class="about__layout">
+				<div class="about__stage reveal" id="about-stage" tabindex="0">
+					<div class="about__stage-head">
+						<p class="about__stage-hint">Drag the compass or tap a node</p>
+						<button type="button" class="about__autoplay" id="about-autoplay" aria-pressed="true"
+							aria-label="Pause automatic tour">
+							<span class="about__autoplay-icon" aria-hidden="true"></span>
+							<span class="about__autoplay-label">Auto tour on</span>
+						</button>
+					</div>
+					<div class="about__field" id="about-field">
+						<div class="about__tilt" id="about-tilt">
+							<canvas class="about__beam" id="about-beam" aria-hidden="true"></canvas>
+							<div class="about__ring about__ring--outer" aria-hidden="true"></div>
+							<div class="about__ring about__ring--inner" aria-hidden="true"></div>
+							<div class="about__ring about__ring--tick" aria-hidden="true"></div>
+							<div class="about__pulse" aria-hidden="true"></div>
+							<div class="about__logo-wrap">
+								<img class="about__logo" src="images/logo.svg" alt="" width="200" height="73">
+								<p class="about__hud" id="about-hud" aria-live="polite">Multisector</p>
+							</div>
+							<div class="about__nodes" id="about-nodes" role="tablist" aria-label="Studio strengths"
+								style="--orbit-rotate: 0deg">
+								<div class="about__orbit-arm" style="--orbit-angle: -90deg" data-angle="-90">
+									<button type="button" class="about__node is-active" role="tab" id="about-tab-0"
+										aria-selected="true" aria-controls="about-panel-0" data-index="0">
+										<span class="about__node-ring" aria-hidden="true"></span>
+										<span class="about__node-num">01</span>
+										<span class="about__node-label">Multisector</span>
+									</button>
+								</div>
+								<div class="about__orbit-arm" style="--orbit-angle: 30deg" data-angle="30">
+									<button type="button" class="about__node" role="tab" id="about-tab-1" aria-selected="false"
+										aria-controls="about-panel-1" data-index="1">
+										<span class="about__node-ring" aria-hidden="true"></span>
+										<span class="about__node-num">02</span>
+										<span class="about__node-label">End-to-end</span>
+									</button>
+								</div>
+								<div class="about__orbit-arm" style="--orbit-angle: 150deg" data-angle="150">
+									<button type="button" class="about__node" role="tab" id="about-tab-2" aria-selected="false"
+										aria-controls="about-panel-2" data-index="2">
+										<span class="about__node-ring" aria-hidden="true"></span>
+										<span class="about__node-num">03</span>
+										<span class="about__node-label">Global</span>
+									</button>
+								</div>
+							</div>
+							<button type="button" class="about__badge" id="about-badge" aria-label="Next studio highlight">
+								<strong>11+</strong>
+								<span>yrs craft</span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="about__copy reveal" data-delay="1">
+					<p class="section__eyebrow">About us</p>
+					<h2 class="section__title" id="about-title">Rooted in the Maldives. Designed for the world.</h2>
+					<p class="about__lede">
+						We’re a tight-knit creative studio based in Malé — turquoise horizons, bold light, and craft that
+						travels as well as it looks on island time.
+					</p>
+
+					<div class="about__pill-nav" role="tablist" aria-label="About highlights">
+						<button type="button" class="about__pill is-active" role="tab" data-about-index="0" aria-selected="true"
+							aria-controls="about-panel-0">Multisector</button>
+						<button type="button" class="about__pill" role="tab" data-about-index="1" aria-selected="false"
+							aria-controls="about-panel-1">End-to-end</button>
+						<button type="button" class="about__pill" role="tab" data-about-index="2" aria-selected="false"
+							aria-controls="about-panel-2">Global</button>
+					</div>
+
+					<div class="about__progress" aria-hidden="true">
+						<span class="about__progress-bar" id="about-progress"></span>
+					</div>
+
+					<div class="about__panels" id="about-panels">
+						<article class="about__panel is-active" id="about-panel-0" role="tabpanel"
+							aria-labelledby="about-tab-0" data-index="0">
+							<div class="about__panel-head">
+								<h3>Multisector experience</h3>
+								<ul class="about__tags">
+									<li>Hospitality</li>
+									<li>Government</li>
+									<li>Fintech</li>
+								</ul>
+							</div>
+							<p>Tourism, government, retail, and technology — from resort brands and public-service apps to
+								fintech gateways and messaging products.</p>
+							<ul class="about__list">
+								<li>Hospitality &amp; island tourism brands</li>
+								<li>Essential services &amp; national institutions</li>
+								<li>Startups and regional enterprise</li>
+							</ul>
+						</article>
+						<article class="about__panel" id="about-panel-1" role="tabpanel" aria-labelledby="about-tab-1"
+							data-index="1" hidden>
+							<div class="about__panel-head">
+								<h3>Design through development</h3>
+								<ul class="about__tags">
+									<li>Brand</li>
+									<li>Product</li>
+									<li>Code</li>
+								</ul>
+							</div>
+							<p>One studio owns the full stack — brand, UI, motion, and code — so nothing gets lost between
+								moodboard and launch.</p>
+							<ul class="about__list">
+								<li>Brand systems &amp; campaign art direction</li>
+								<li>Product UI, prototypes &amp; motion</li>
+								<li>Web &amp; app builds ready to ship</li>
+							</ul>
+						</article>
+						<article class="about__panel" id="about-panel-2" role="tabpanel" aria-labelledby="about-tab-2"
+							data-index="2" hidden>
+							<div class="about__panel-head">
+								<h3>Malé studio, global clients</h3>
+								<ul class="about__tags">
+									<li>Remote</li>
+									<li>Async</li>
+									<li>Worldwide</li>
+								</ul>
+							</div>
+							<p>We collaborate across time zones with clear rituals, async updates, and studio-grade
+								deliverables wherever you are.</p>
+							<ul class="about__list">
+								<li>Remote discovery &amp; design sprints</li>
+								<li>Pixel-perfect handoff or paired dev</li>
+								<li>Ongoing support after go-live</li>
+							</ul>
+						</article>
+					</div>
+
+					<div class="about__actions">
+						<p class="about__cta">
+							<a href="#services" data-nav>See how we work →</a>
+						</p>
+						<a class="about__contact-link" href="#contact" data-nav>Start a project</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section contact" id="contact" aria-labelledby="contact-title">
+			<div class="contact__panel reveal">
+				<div class="contact__intro">
+					<p class="section__eyebrow">Contact</p>
+					<h2 class="section__title" id="contact-title">Let’s build something unforgettable</h2>
+					<p class="contact__lede">
+						Tell us about your project — we’ll reply from <strong>muawwazusuf@gmail.com</strong> with next steps.
+					</p>
+				</div>
+
+				<div class="contact__layout">
+					<form class="contact__form" id="contact-form" novalidate>
+						<input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+						<input type="hidden" name="service" value="">
+
+						<div class="contact__row">
+							<label class="contact__field">
+								<span class="contact__field-label">Your name</span>
+								<input type="text" name="name" required autocomplete="name" placeholder=" ">
+							</label>
+							<label class="contact__field">
+								<span class="contact__field-label">Email</span>
+								<input type="email" name="email" required autocomplete="email" placeholder=" ">
+							</label>
+						</div>
+
+						<label class="contact__field">
+							<span class="contact__field-label">Company / organization (optional)</span>
+							<input type="text" name="company" autocomplete="organization" placeholder=" ">
+						</label>
+
+						<fieldset class="contact__fieldset">
+							<legend>What do you need?</legend>
+							<div class="contact__chips">
+								<button type="button" class="contact__chip" data-service="Brand &amp; design">Brand &amp; design</button>
+								<button type="button" class="contact__chip" data-service="Web &amp; apps">Web &amp; apps</button>
+								<button type="button" class="contact__chip" data-service="Motion &amp; 3D">Motion &amp; 3D</button>
+								<button type="button" class="contact__chip" data-service="Full project">Full project</button>
+								<button type="button" class="contact__chip" data-service="Consultancy">Consultancy</button>
+								<button type="button" class="contact__chip" data-service="Other services">Other services</button>
+							</div>
+						</fieldset>
+
+						<label class="contact__field">
+							<span class="contact__field-label">Timeline / budget</span>
+							<select name="budget">
+								<option value="">Select a range (optional)</option>
+								<option value="Exploring — no budget yet">Exploring — no budget yet</option>
+								<option value="Under $5k">Under $5k</option>
+								<option value="$5k – $15k">$5k – $15k</option>
+								<option value="$15k – $50k">$15k – $50k</option>
+								<option value="$50k+">$50k+</option>
+							</select>
+						</label>
+
+						<label class="contact__field contact__field--area">
+							<span class="contact__field-label">Project details</span>
+							<textarea id="contact-message" name="message" rows="5" required
+								placeholder=" "></textarea>
+							<span class="contact__char" data-char-count aria-live="polite">0 / 1200</span>
+						</label>
+
+						<div class="contact__captcha-wrap">
+							<span class="contact__captcha-label" id="contact-captcha-label">Security check</span>
+							<div id="contact-captcha" class="contact__captcha" role="group"
+								aria-labelledby="contact-captcha-label"></div>
+						</div>
+
+						<button class="btn btn--primary contact__submit btn--magnetic" type="submit" data-magnetic
+							disabled>
+							<span class="contact__submit-text">Send message</span>
+							<span class="contact__submit-loader" aria-hidden="true"></span>
+						</button>
+					</form>
+
+					<aside class="contact__aside">
+						<div class="contact__card">
+							<span class="contact__card-label">Direct email</span>
+							<a href="mailto:muawwazusuf@gmail.com">muawwazusuf@gmail.com</a>
+						</div>
+						<div class="contact__card">
+							<span class="contact__card-label">Studio site</span>
+							<a href="https://innovatio.studio" target="_blank" rel="noopener noreferrer">innovatio.studio</a>
+						</div>
+						<div class="contact__card contact__card--accent">
+							<span class="contact__card-label">Based in</span>
+							<p>Malé, Maldives<br><span class="contact__card-sub">Available for remote work worldwide</span></p>
+						</div>
+						<ul class="contact__steps" aria-label="What happens next">
+							<li><span>1</span> We read your brief within 1–2 business days</li>
+							<li><span>2</span> Quick call or email to align scope</li>
+							<li><span>3</span> Proposal &amp; timeline tailored to your goals</li>
+						</ul>
+					</aside>
+				</div>
+
+				<p class="contact__status" id="contact-status" role="status" hidden></p>
+				<p class="contact__tagline">Building your business one block at a time.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>© <span id="year"></span> Innovatio Studio. Maldives.</p>
+		<a href="#top" class="back-top" data-nav>Back to top ↑</a>
+	</footer>
+
+	<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+	<script type="module" src="js/site.js"></script>
 </body>
 
 </html>
