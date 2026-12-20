@@ -12,7 +12,12 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 function whenGsapReady(fn) {
   const run = () => {
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+      document.documentElement.classList.remove("motion-ready");
       revealEls.forEach((el) => el.classList.add("is-visible"));
+      document.querySelectorAll(".hero-rotator__word.is-active").forEach((el) => {
+        el.style.opacity = "1";
+        el.style.visibility = "visible";
+      });
       return;
     }
     fn();
