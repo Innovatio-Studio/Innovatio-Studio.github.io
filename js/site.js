@@ -1,6 +1,6 @@
 import { initHero } from "./hero.js";
 import { initAbout } from "./about.js";
-import { initContact } from "./contact.js";
+import { initContact } from "./contact.js?v=20251221c";
 import { initServices } from "./services.js";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

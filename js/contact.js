@@ -1,7 +1,37 @@
-import { getTurnstileSiteKey, MIN_SUBMIT_MS } from "./contact-config.js";
+import {
+  CONTACT_EMAIL,
+  getTurnstileSiteKey,
+  MIN_SUBMIT_MS,
+  TURNSTILE_ACTION,
+} from "./contact-config.js";
 
-const CONTACT_EMAIL = "muawwazusuf@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_EMAIL)}`;
+
+function whenTurnstileReady() {
+  return new Promise((resolve, reject) => {
+    const deadline = Date.now() + 20_000;
+
+    const tick = () => {
+      // With `defer` on api.js, call render directly — do not use turnstile.ready().
+      if (window.turnstile?.render) {
+        resolve(window.turnstile);
+        return;
+      }
+      if (Date.now() > deadline) {
+        reject(new Error("Turnstile load timeout"));
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+
+    const script = document.querySelector('script[src*="turnstile/v0/api.js"]');
+    script?.addEventListener("error", () => reject(new Error("Turnstile script error")), {
+      once: true,
+    });
+
+    tick();
+  });
+}
 
 export function initContact() {
   const form = document.getElementById("contact-form");
@@ -29,7 +59,7 @@ export function initContact() {
     }
   }
 
-  function initTurnstile() {
+  async function initTurnstile() {
     if (!captchaMount) return;
 
     const siteKey = getTurnstileSiteKey();
@@ -38,10 +68,13 @@ export function initContact() {
       return;
     }
 
-    const mount = () => {
-      if (!window.turnstile) return;
-      turnstileWidgetId = window.turnstile.render(captchaMount, {
+    try {
+      const turnstile = await whenTurnstileReady();
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+      turnstileWidgetId = turnstile.render(captchaMount, {
         sitekey: siteKey,
+        action: TURNSTILE_ACTION,
         theme: "dark",
         callback: () => {
           captchaReady = true;
@@ -56,12 +89,12 @@ export function initContact() {
           setSubmitEnabled(false);
         },
       });
-    };
-
-    if (window.turnstile) {
-      window.turnstile.ready(mount);
-    } else {
-      window.addEventListener("load", () => window.turnstile?.ready(mount), { once: true });
+    } catch {
+      showStatus(
+        statusEl,
+        "Security check could not load. Refresh the page or email us directly.",
+        "error"
+      );
     }
   }
 
@@ -156,6 +189,7 @@ export function initContact() {
           message: raw.message,
           _subject: `Innovatio Studio inquiry — ${raw.name}`,
           _template: "table",
+          _captcha: "false",
           _ts: String(formRenderedAt),
           "cf-turnstile-response": token,
         }),
@@ -198,7 +232,7 @@ export function initContact() {
         statusEl,
         err instanceof Error && err.message
           ? err.message
-          : "Something went wrong. Please email us directly at muawwazusuf@gmail.com.",
+          : `Something went wrong. Please email us directly at ${CONTACT_EMAIL}.`,
         "error"
       );
     } finally {
